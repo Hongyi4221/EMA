@@ -1,4 +1,4 @@
-API_token = "sk-8d4f1dfc30a544aca80dce7e8cb0e907"
+API_token = "YOUR_API_TOKEN"
 
 import sys
 from memoryManager import LLMBackend, MemoryManager

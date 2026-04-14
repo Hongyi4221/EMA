@@ -1,0 +1,100 @@
+common:
+  # Path to the sentence transformer model for retrieval, recommend using all-MiniLM-L6-v2
+  sentence_model: &sentence_model "path/need/be/set/in/hardcoded_paths.yaml"
+  # Path to the prompt configuration file, usually located at prompts/prompt_v1.yaml
+  prompt_file: &prompt_file "path/need/be/set/in/hardcoded_paths.yaml"
+  # Path to the training dataset, e.g., dataset/gt_locomo10_train.json
+  train_data: &train_data "path/need/be/set/in/hardcoded_paths.yaml"
+  # Path to the validation dataset, e.g., dataset/gt_locomo10_val.json
+  val_data: &val_data "path/need/be/set/in/hardcoded_paths.yaml"
+  # Path to the test dataset, e.g., dataset/gt_locomo10_test.json
+  test_data: &test_data "path/need/be/set/in/hardcoded_paths.yaml"
+  # Directory for memory module debug logs
+  memory_debug_dir: &memory_debug_dir "path/need/be/set/in/hardcoded_paths.yaml"
+  # Path to the Embedding model for memory decider training, e.g., Qwen3-Embedding
+  embedding_model: &embedding_model "path/need/be/set/in/hardcoded_paths.yaml"
+  # List of NLTK data paths, ensure it contains tokenizers and wordnet data
+  nltk_data: &nltk_data ['path/need/be/set/in/hardcoded_paths.yaml']
+
+files:
+  MemDecider.py:
+    # Default log directory for MemDecider
+    LOG_DIR_DEFAULT: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Embedding model path (references common config)
+    EMBEDDING_MODEL_PATH: *embedding_model
+    # Path to evaluation script, usually eval_gt.py
+    EVAL_SCRIPT_PATH: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Training output directory
+    OUTPUT_DIR: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Training data path (references common config)
+    TRAIN_PATH: *train_data
+    # Validation data path (references common config)
+    VAL_PATH: *val_data
+    # Test data path (references common config)
+    TEST_PATH: *test_data
+    # NLTK data path (references common config)
+    NLTK_DATA_PATH: *nltk_data
+    # Path to decision content weight file, e.g., EMA/Model_Weight/using/using.json
+    DECIDE_CONTENT_WEIGHT_PATH: "path/need/be/set/in/hardcoded_paths.yaml"
+  
+  pipeline_test.py:
+    # Default test script path, usually test.py
+    DEFAULT_SCRIPT_PATH: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Pipeline output directory
+    PIPE_OUT_DIR: "path/need/be/set/in/hardcoded_paths.yaml"
+    # NLTK data path (references common config)
+    NLTK_DATA_PATH: *nltk_data
+    # Dataset path (references common config)
+    DATASET_PATH: *test_data
+  
+  pipeline_train.py:
+    # Target training script path, usually MemDecider.py
+    TARGET_SCRIPT_PATH: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Training output directory
+    OUTPUT_DIR: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Training data path (references common config)
+    TRAIN_PATH: *train_data
+    # Validation data path (references common config)
+    VAL_PATH: *val_data
+    # Test data path (references common config)
+    TEST_PATH: *test_data
+  
+  test.py:
+    # Prompt file path (references common config)
+    PROMPT_FILE: *prompt_file
+    # Retrieval model name or path (references common config)
+    MODEL_NAME: *sentence_model
+    # Debug directory
+    DEBUG_DIR: "path/need/be/set/in/hardcoded_paths.yaml"
+    # Memory note debug directory (references common config)
+    MEMORY_NOTE_DEBUG_DIR: *memory_debug_dir
+    # NLTK data path (references common config)
+    NLTK_DATA_PATH: *nltk_data
+  
+  utils.py:
+    # Prompt file path (references common config)
+    PROMPT_FILE_PATH: *prompt_file
+    # Retrieval model path (references common config)
+    SENTENCE_MODEL_PATH: *sentence_model
+  
+  memoryManager.py:
+    # Prompt file path (references common config)
+    PROMPT_FILE: *prompt_file
+    # Memory note debug directory (references common config)
+    MEMORY_NOTE_DEBUG_DIR: *memory_debug_dir
+    # NLTK data path (references common config)
+    NLTK_DATA_PATH: *nltk_data
+  
+  load_dateset.py:
+    # NLTK data path (references common config)
+    NLTK_DATA_PATH: *nltk_data
+    # Test data path (references common config)
+    TEST_DATA: *test_data
+  
+  eval_gt.py:
+    # Retrieval model path (references common config)
+    SENTENCE_MODEL_PATH: *sentence_model
+  
+  update_gt_category5.py:
+    # File path (references common test_data)
+    FILE_PATH: *test_data

@@ -1,0 +1,57 @@
+[
+    {
+        "dataset": "dataset/gt_LongMTplus.json",
+        "model": "Qwen3-4B",
+        "ratio": 0.2,
+        "backend": "vllm",
+        "temperature_c5": 0.7,
+        "retrieve_k": 10,
+        "vllm_base_url": "http://localhost:8000/v1",
+        "vllm_api_key": "not-needed",
+        "log": true
+    },
+    {
+        "dataset": "dataset/gt_LongMTplus.json",
+        "model": "Qwen3-4B",
+        "ratio": 1.0,
+        "backend": "vllm",
+        "temperature_c5": 0.7,
+        "retrieve_k": 10,
+        "vllm_base_url": "http://localhost:8000/v1",
+        "vllm_api_key": "not-needed",
+        "log": true
+    },
+    {
+        "dataset": "dataset/gt_LongMTplus.json",
+        "model": "Qwen3-4B",
+        "ratio": 1.0,
+        "backend": "vllm",
+        "temperature_c5": 0.7,
+        "retrieve_k": 10,
+        "vllm_base_url": "http://localhost:8000/v1",
+        "vllm_api_key": "not-needed",
+        "log": true
+    },
+    {
+        "dataset": "dataset/gt_LongMTplus.json",
+        "model": "Qwen3-4B",
+        "ratio": 1.0,
+        "backend": "vllm",
+        "temperature_c5": 0.7,
+        "retrieve_k": 10,
+        "vllm_base_url": "http://localhost:8000/v1",
+        "vllm_api_key": "not-needed",
+        "log": true
+    },
+    {
+        "dataset": "dataset/gt_LongMTplus.json",
+        "model": "Qwen3-4B",
+        "ratio": 1.0,
+        "backend": "vllm",
+        "temperature_c5": 0.7,
+        "retrieve_k": 10,
+        "vllm_base_url": "http://localhost:8000/v1",
+        "vllm_api_key": "not-needed",
+        "log": true
+    }
+]

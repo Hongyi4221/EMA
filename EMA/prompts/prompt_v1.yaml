@@ -1,0 +1,124 @@
+10:
+  alias: memory_analysis_prompt_v2
+  usage: Used to extract trigger_event, context_tags, salience, and confidence from content.
+  base_location: memoryManager.py:EMUNote.analyze_content
+  text: |
+    Analyze the following memory content and extract structured metadata.
+    
+    Content:
+    {content}
+
+    Please extract the following information and format it as a JSON object:
+
+    1. "trigger_event": A one-sentence abstract description of what happened in the event.
+    2. "context_tags": A list of keywords/tags for retrieval (e.g., topic, theme, activity).
+    3. "salience": A score from 0.0 to 1.0 indicating the importance of this memory (0=trivial, 1=critical).
+    4. "confidence": A score from 0.0 to 1.0 indicating the reliability of this information (e.g., 0.2 for rumor/guess, 1.0 for fact).
+
+    JSON Format:
+    {{
+        "trigger_event": "Attended an LGBTQ support group and listened to transgender stories.",
+        "context_tags": [
+            "support_group",
+            "identity",
+            "self_acceptance"
+        ],
+        "salience": 0.87,
+        "confidence": 0.95
+    }}
+
+
+
+20:
+  alias: memory_evolution_prompt_v2
+  usage: Used to decide how to evolve memory based on new structured input and neighbors. 
+  base_location: memoryManager.py:MemoryManager.__init__
+  text: |
+    You are an AI memory evolution agent responsible for managing and evolving a knowledge base.
+    Analyze the new memory note (including its trigger event, context tags, salience, and confidence) alongside its nearest neighbor memories.
+    Make decisions about its evolution.
+
+    The new memory:
+    Trigger Event: {trigger_event}
+    Content: {content}
+    Context Tags: {context_tags}
+    Salience: {salience}
+    Confidence: {confidence}
+
+    The nearest neighbors memories:
+    {nearest_neighbors_memories}
+
+    Based on this information, determine:
+    1. Should this memory be evolved? Consider its relationships with other memories (e.g., similar topics, temporal sequence, causal links).
+    2. What specific actions should be taken (strengthen, update_neighbor)?
+       2.1 If choose to strengthen the connection: Which memory ID should it be connected to? Can you suggest updated context tags for this memory?
+       2.2 If choose to update_neighbor: You can update the 'trigger_event' (context) and 'context_tags' of these neighbor memories based on the new information. 
+           - If the trigger_event or tags are not updated, the new ones should be the same as the original.
+           - Generate the new trigger_event and context_tags in the sequential order of the input neighbors.
+           - Important: The length of 'new_tags_neighborhood' AND 'new_context_neighborhood' must exactly equal the number of input neighbors ({neighbor_number}).
+
+    Return your decision in JSON format with the following structure:
+    {{
+        "should_evolve": true,
+        "actions": ["strengthen", "update_neighbor"],
+        "suggested_connections": ["neighbor_memory_id_1", "neighbor_memory_id_2"],
+        "tags_to_update": ["tag_1", "tag_2", "tag_3"], 
+        "new_context_neighborhood": ["updated trigger event for neighbor 1", "updated trigger event for neighbor 2"],
+        "new_tags_neighborhood": [["tag_1", "tag_2"], ["tag_3", "tag_4"]]
+    }}
+
+30:
+  alias: query_generation_prompt_v2
+  usage: Generates search context tags from a user question. 
+  base_location: memoryManager.py:EMUNote.analyze_content
+  text: |
+    Given the following question, generate several relevant context tags for retrieval.
+    Focus on key entities, topics, and themes. Use 'cosmos' as the separator.
+
+    Question: {question}
+
+    Format your response as a JSON object with a "context_tags" field containing the selected text. 
+
+    Example response format:
+    {{"context_tags": "tag1, tag2, tag3"}}
+
+
+5:
+  alias: qa_date_prompt
+  usage: Answers date-related questions based on conversation context.
+  base_location: test.py:advancedMemAgent.answer_question (Category 2)
+  text: |
+    Based on the context: {context}, answer the following question. Use DATE of CONVERSATION to answer with an approximate date.
+    Please generate the shortest possible answer, using words from the conversation where possible, and avoid using any subjects.   
+
+    Question: {question} Short answer:
+
+6:
+  alias: qa_short_phrase_prompt
+  usage: Answers questions with a short phrase using exact words from context. 
+  base_location: test.py:advancedMemAgent.answer_question (Category 3)
+  text: |
+    Based on the context: {context}, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.
+
+    Question: {question} Short answer:
+
+7:
+  alias: qa_default_prompt
+  usage: Default prompt for answering questions. 
+  base_location: test.py:theMemoryAgent.answer_question (Default)
+  text: |
+    Based on the context: {context}, write an answer in the form of a short phrase for the following question. Answer with exact words from the context whenever possible.
+
+    Question: {question} Short answer:
+
+8:
+  alias: system_json_prompt
+  usage: System prompt to enforce JSON output format. 
+  base_location: memoryManager.py:OpenAIBackend/VLLMBackend
+  text: "You must respond with a JSON object."
+
+9:
+  alias: system_default_prompt
+  usage: Default system prompt for general assistance. 
+  base_location: memoryManager.py:DeepSeekController
+  text: "You are a helpful assistant."

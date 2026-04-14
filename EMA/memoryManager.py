@@ -32,7 +32,7 @@ except LookupError:
 
 PROMPT_FILE = load_path_config('memoryManager.py', 'PROMPT_FILE', default='path/need/be/set/in/hardcoded_paths.yaml')
 prompts = load_prompts(PROMPT_FILE)
-API_token = "sk-8d4f1dfc30a544aca80dce7e8cb0e907"
+API_token = "YOUR_API_TOKEN"
 
 def simple_tokenize(text):
     return word_tokenize(text)
